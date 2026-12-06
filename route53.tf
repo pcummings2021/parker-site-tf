@@ -23,3 +23,12 @@ resource "aws_route53_record" "apex" {
   ttl     = 300
   records = ["216.198.79.1"]
 }
+
+# Collect reports before switching to quarantine or reject.
+resource "aws_route53_record" "dmarc" {
+  zone_id = aws_route53_zone.parkerparkerparker_com.zone_id
+  name    = "_dmarc.${aws_route53_zone.parkerparkerparker_com.name}"
+  type    = "TXT"
+  ttl     = 300
+  records = ["v=DMARC1; p=none; rua=mailto:me@parkerparkerparker.com"]
+}
